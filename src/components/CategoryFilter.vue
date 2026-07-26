@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { usePodcastStore } from '@/stores/podcast'
+import { usePortfolioStore } from '@/stores/portfolio'
 import { CATEGORIES } from '@/types'
 
-const podcastStore = usePodcastStore()
+const portfolioStore = usePortfolioStore()
 </script>
 
 <template>
@@ -11,8 +11,8 @@ const podcastStore = usePodcastStore()
       v-for="cat in CATEGORIES"
       :key="cat"
       class="category-filter__btn"
-      :class="{ active: podcastStore.selectedCategory === cat }"
-      @click="podcastStore.setCategory(cat)"
+      :class="{ active: portfolioStore.selectedCategory === cat }"
+      @click="portfolioStore.setCategory(cat)"
     >
       {{ cat }}
     </button>

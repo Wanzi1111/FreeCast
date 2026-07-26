@@ -4,14 +4,12 @@ import { RouterLink } from 'vue-router'
 import ThemeToggle from './ThemeToggle.vue'
 
 const menuOpen = ref(false)
-const searchQuery = ref('')
 </script>
 
 <template>
   <header class="header">
     <div class="container header__inner">
       <RouterLink to="/" class="header__logo">
-        <span class="header__logo-icon">🎙️</span>
         <span class="header__logo-text">前端手记</span>
       </RouterLink>
 
@@ -23,23 +21,11 @@ const searchQuery = ref('')
 
       <nav class="header__nav" :class="{ open: menuOpen }" @click="menuOpen = false">
         <RouterLink to="/" class="header__link" active-class="active" :exact="true">首页</RouterLink>
-        <RouterLink to="/episodes" class="header__link" active-class="active">节目</RouterLink>
+        <RouterLink to="/projects" class="header__link" active-class="active">项目</RouterLink>
         <RouterLink to="/about" class="header__link" active-class="active">关于我</RouterLink>
       </nav>
 
       <div class="header__right">
-        <div class="header__search">
-          <svg class="header__search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="9" cy="9" r="6" />
-            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
-          </svg>
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="搜索节目或关键词..."
-            class="header__search-input"
-          />
-        </div>
         <ThemeToggle />
       </div>
     </div>
@@ -82,7 +68,16 @@ const searchQuery = ref('')
 }
 
 .header__logo-icon {
-  font-size: 22px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .header__nav {
@@ -129,41 +124,6 @@ const searchQuery = ref('')
   margin-left: auto;
 }
 
-.header__search {
-  display: flex;
-  align-items: center;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border-light);
-  border-radius: 22px;
-  padding: 0 14px;
-  transition: border-color 0.2s;
-}
-
-.header__search:focus-within {
-  border-color: var(--color-primary);
-}
-
-.header__search-icon {
-  width: 16px;
-  height: 16px;
-  color: var(--color-text-tertiary);
-  flex-shrink: 0;
-}
-
-.header__search-input {
-  border: none;
-  background: none;
-  padding: 8px 10px;
-  font-size: 14px;
-  color: var(--color-text);
-  outline: none;
-  width: 160px;
-}
-
-.header__search-input::placeholder {
-  color: var(--color-text-tertiary);
-}
-
 .header__menu-btn {
   display: none;
   flex-direction: column;
@@ -193,12 +153,6 @@ const searchQuery = ref('')
 
 .header__menu-btn.open span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
-}
-
-@media (max-width: 900px) {
-  .header__search {
-    display: none;
-  }
 }
 
 @media (max-width: 640px) {

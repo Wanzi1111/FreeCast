@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { usePodcastStore } from '@/stores/podcast'
-import EpisodeCard from '@/components/EpisodeCard.vue'
+import { usePortfolioStore } from '@/stores/portfolio'
+import ProjectCard from '@/components/ProjectCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import CategoryFilter from '@/components/CategoryFilter.vue'
 
-const podcastStore = usePodcastStore()
+const portfolioStore = usePortfolioStore()
 </script>
 
 <template>
-  <div class="episodes-page">
+  <div class="projects-page">
     <div class="container">
       <header class="page-header">
-        <h1 class="page-header__title">全部节目</h1>
-        <p class="page-header__desc">探索我们的所有播客内容</p>
+        <h1 class="page-header__title">全部项目</h1>
+        <p class="page-header__desc">按项目、技术方向和近期工作查看完整前端经历</p>
       </header>
 
       <div class="filters">
@@ -20,18 +20,18 @@ const podcastStore = usePodcastStore()
         <CategoryFilter />
       </div>
 
-      <div v-if="podcastStore.filteredEpisodes.length" class="episodes-grid">
-        <EpisodeCard
-          v-for="episode in podcastStore.filteredEpisodes"
-          :key="episode.id"
-          :episode="episode"
+      <div v-if="portfolioStore.filteredProjects.length" class="projects-grid">
+        <ProjectCard
+          v-for="project in portfolioStore.filteredProjects"
+          :key="project.id"
+          :project="project"
         />
       </div>
 
       <div v-else class="empty-state">
         <span class="empty-state__icon">🔍</span>
-        <p class="empty-state__text">没有找到匹配的节目</p>
-        <button class="empty-state__btn" @click="podcastStore.setSearch(''); podcastStore.setCategory('全部')">
+        <p class="empty-state__text">没有找到匹配的项目</p>
+        <button class="empty-state__btn" @click="portfolioStore.setSearch(''); portfolioStore.setCategory('全部')">
           清除筛选
         </button>
       </div>
@@ -40,7 +40,7 @@ const podcastStore = usePodcastStore()
 </template>
 
 <style scoped>
-.episodes-page {
+.projects-page {
   padding: 40px 0;
 }
 
@@ -67,7 +67,7 @@ const podcastStore = usePodcastStore()
   align-items: center;
 }
 
-.episodes-grid {
+.projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
@@ -106,13 +106,13 @@ const podcastStore = usePodcastStore()
 }
 
 @media (max-width: 900px) {
-  .episodes-grid {
+  .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .episodes-grid {
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 

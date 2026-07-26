@@ -1,24 +1,23 @@
 <script setup lang="ts">
-import type { Episode } from '@/types'
+import type { Project } from '@/types'
 
-defineProps<{ episode: Episode }>()
+defineProps<{ project: Project }>()
 </script>
 
 <template>
-  <article class="card" @click="$router.push(`/episodes/${episode.id}`)">
+  <article class="card" @click="$router.push(`/projects/${project.id}`)">
     <div class="card__cover">
-      <img v-if="episode.coverUrl" :src="episode.coverUrl" :alt="episode.title" loading="lazy" />
-      <div v-else class="card__cover-placeholder" :style="{ backgroundColor: episode.coverColor }">
-        <span>{{ episode.coverLabel }}</span>
+      <img v-if="project.coverUrl" :src="project.coverUrl" :alt="project.title" loading="lazy" />
+      <div v-else class="card__cover-placeholder" :style="{ backgroundColor: project.coverColor }">
+        <span>{{ project.coverLabel }}</span>
       </div>
     </div>
     <div class="card__body">
-      <span class="card__category">{{ episode.category }}</span>
-      <h3 class="card__title">{{ episode.title }}</h3>
-      <p class="card__desc">{{ episode.description }}</p>
+      <span class="card__category">{{ project.category }}</span>
+      <h3 class="card__title">{{ project.title }}</h3>
+      <p class="card__desc">{{ project.description }}</p>
       <div class="card__meta">
-        <span>{{ episode.date }}</span>
-        <span>{{ episode.duration }}</span>
+        <span>{{ project.meta }}</span>
       </div>
     </div>
   </article>

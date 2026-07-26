@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { usePodcastStore } from '@/stores/podcast'
+import { usePortfolioStore } from '@/stores/portfolio'
 
-const podcastStore = usePodcastStore()
-const input = ref(podcastStore.searchQuery)
+const portfolioStore = usePortfolioStore()
+const input = ref(portfolioStore.searchQuery)
 
 let timer: ReturnType<typeof setTimeout>
 
 watch(input, (val) => {
   clearTimeout(timer)
   timer = setTimeout(() => {
-    podcastStore.setSearch(val)
+    portfolioStore.setSearch(val)
   }, 300)
 })
 </script>
@@ -22,7 +22,7 @@ watch(input, (val) => {
       v-model="input"
       class="search-bar__input"
       type="text"
-      placeholder="搜索节目标题或描述..."
+      placeholder="搜索项目、技术或关键词..."
     />
     <button v-if="input" class="search-bar__clear" @click="input = ''">✕</button>
   </div>

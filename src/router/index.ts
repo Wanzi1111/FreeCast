@@ -10,14 +10,22 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/projects',
+      name: 'projects',
+      component: () => import('../views/ProjectsView.vue'),
+    },
+    {
+      path: '/projects/:id',
+      name: 'project-detail',
+      component: () => import('../views/ProjectDetail.vue'),
+    },
+    {
       path: '/episodes',
-      name: 'episodes',
-      component: () => import('../views/EpisodesView.vue'),
+      redirect: '/projects',
     },
     {
       path: '/episodes/:id',
-      name: 'episode-detail',
-      component: () => import('../views/EpisodeDetail.vue'),
+      redirect: (to) => `/projects/${to.params.id}`,
     },
     {
       path: '/about',

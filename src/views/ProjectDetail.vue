@@ -1,59 +1,62 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { usePodcastStore } from '@/stores/podcast'
+import { usePortfolioStore } from '@/stores/portfolio'
 
 const route = useRoute()
 const router = useRouter()
-const podcastStore = usePodcastStore()
+const portfolioStore = usePortfolioStore()
 
-const episode = computed(() => {
+const project = computed(() => {
   const id = Number(route.params.id)
-  return podcastStore.getEpisodeById(id)
+  return portfolioStore.getProjectById(id)
 })
 </script>
 
 <template>
   <div class="detail-page">
-    <div class="container" v-if="episode">
+    <div class="container" v-if="project">
       <button class="back-btn" @click="router.back()">← 返回</button>
 
       <div class="detail">
         <div class="detail__cover">
-          <img v-if="episode.coverUrl" :src="episode.coverUrl" :alt="episode.title" />
-          <div v-else class="detail__cover-placeholder" :style="{ backgroundColor: episode.coverColor }">
-            <span>{{ episode.coverLabel }}</span>
+          <img v-if="project.coverUrl" :src="project.coverUrl" :alt="project.title" />
+          <div v-else class="detail__cover-placeholder" :style="{ backgroundColor: project.coverColor }">
+            <span>{{ project.coverLabel }}</span>
           </div>
         </div>
 
         <div class="detail__info">
-          <span class="detail__category">{{ episode.category }}</span>
-          <h1 class="detail__title">{{ episode.title }}</h1>
+          <span class="detail__category">{{ project.category }}</span>
+          <h1 class="detail__title">{{ project.title }}</h1>
           <div class="detail__meta">
-            <span>{{ episode.date }}</span>
-            <span>{{ episode.duration }}</span>
+            <span>{{ project.meta }}</span>
           </div>
-          <p class="detail__desc">{{ episode.description }}</p>
+          <p class="detail__desc">{{ project.description }}</p>
         </div>
       </div>
 
-      <div class="show-notes" v-if="episode.showNotes">
-        <h2 class="show-notes__title">节目笔记</h2>
-        <div class="show-notes__content" v-html="renderMarkdown(episode.showNotes, episode.projectUrl)"></div>
+      <div class="show-notes" v-if="project.showNotes">
+        <h2 class="show-notes__title">项目记录</h2>
+        <div class="show-notes__content" v-html="renderMarkdown(project.showNotes, project.projectUrl, project.projectLinks)"></div>
       </div>
     </div>
 
     <div class="container" v-else>
       <div class="not-found">
-        <p>未找到该节目</p>
-        <RouterLink to="/episodes">返回节目列表</RouterLink>
+        <p>未找到该项目</p>
+        <RouterLink to="/projects">返回项目列表</RouterLink>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-function renderMarkdown(text: string, projectUrl?: string): string {
+function renderMarkdown(
+  text: string,
+  projectUrl?: string,
+  projectLinks?: { label: string; url: string }[],
+): string {
   let html = text
     .replace(/^## (.+)$/gm, '<h3>$1</h3>')
     .replace(/^- \*\*(.+?)\*\*：(.+)$/gm, '<li><strong>$1</strong>：$2</li>')
@@ -62,8 +65,19 @@ function renderMarkdown(text: string, projectUrl?: string): string {
     .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
     .replace(/\n\n/g, '<br/>')
 
-  if (projectUrl) {
-    const linkHtml = `<a class="project-link" href="${projectUrl}" target="_blank" rel="noopener noreferrer">🔗 项目线上地址：${projectUrl}</a>`
+  const links = projectLinks?.length
+    ? projectLinks
+    : projectUrl
+      ? [{ label: '项目线上地址', url: projectUrl }]
+      : []
+
+  if (links.length) {
+    const linkHtml = `<div class="project-links">${links
+      .map(
+        (link) =>
+          `<a class="project-link" href="${link.url}" target="_blank" rel="noopener noreferrer">🔗 ${link.label}：${link.url}</a>`,
+      )
+      .join('')}</div>`
     // Insert after the first <h3> section's content (after 项目背景 paragraph)
     const firstH3End = html.indexOf('<h3>', html.indexOf('<h3>') + 1)
     if (firstH3End !== -1) {
@@ -212,12 +226,16 @@ function renderMarkdown(text: string, projectUrl?: string): string {
 }
 
 .show-notes__content :deep(.project-link) {
-  display: inline-block;
-  margin-bottom: 16px;
+  display: block;
+  margin-bottom: 8px;
   font-size: 14px;
   color: var(--color-primary);
   text-decoration: none;
   word-break: break-all;
+}
+
+.show-notes__content :deep(.project-links) {
+  margin-bottom: 16px;
 }
 
 .show-notes__content :deep(.project-link:hover) {

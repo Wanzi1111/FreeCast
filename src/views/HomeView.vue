@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { usePodcastStore } from '@/stores/podcast'
-import EpisodeCard from '@/components/EpisodeCard.vue'
+import { usePortfolioStore } from '@/stores/portfolio'
+import ProjectCard from '@/components/ProjectCard.vue'
 
-const podcastStore = usePodcastStore()
+const portfolioStore = usePortfolioStore()
 </script>
 
 <template>
@@ -11,24 +11,28 @@ const podcastStore = usePodcastStore()
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__content">
-          <span class="hero__badge">🎙️ 欢迎来到前端手记</span>
+          <span class="hero__badge">前端项目手记</span>
           <h1 class="hero__title">前端手记</h1>
           <p class="hero__subtitle">
-            嗨，我是肖洁，一个深耕 Vue 生态的前端工程师。<br />
-            这里记录我在教师研修网、美术宝、你好现在等公司的项目实战与成长心得。
+            嗨，我是 Free，6年经验前端开发工程师。<br />
+            这里记录我在教育 G 端、SaaS 后台、金融 CRM、小程序等项目中的架构搭建、
+            多端开发、组件沉淀和线上交付经验。
           </p>
           <div class="hero__actions">
-            <RouterLink to="/episodes" class="btn btn--primary">浏览全部节目</RouterLink>
+            <RouterLink to="/projects" class="btn btn--primary">浏览全部项目</RouterLink>
             <RouterLink to="/about" class="btn btn--outline">了解更多关于我</RouterLink>
           </div>
         </div>
         <div class="hero__visual">
           <div class="hero__art">
             <div class="hero__art-bg"></div>
-            <svg class="hero__code-icon" viewBox="0 0 120 120" fill="none">
-              <path d="M45 35L20 60L45 85" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M75 35L100 60L75 85" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="68" y1="25" x2="52" y2="95" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+            <svg class="hero__code-icon" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+              <path
+                class="hero__signature-line"
+                d="M28 80C42 42 58 34 64 45C70 57 48 64 35 59C54 63 78 58 88 45C78 61 72 78 78 82C87 87 100 65 104 54C96 74 99 85 110 80C121 75 128 51 119 48C109 44 100 67 106 75C113 87 136 70 144 57"
+              />
+              <path class="hero__signature-dot" d="M101 38C103 35 106 35 107 38C108 41 105 44 102 43C99 42 99 40 101 38Z" />
+              <path class="hero__signature-mark" d="M34 90C58 98 105 99 132 88" />
             </svg>
             <div class="hero__leaf hero__leaf--1">
               <svg viewBox="0 0 40 60" fill="none"><path d="M20 58C20 58 2 40 2 24C2 10 12 2 20 2C28 2 38 10 38 24C38 40 20 58 20 58Z" fill="#10b981" opacity="0.2"/><path d="M20 56V6" stroke="#10b981" stroke-width="1" opacity="0.3"/></svg>
@@ -50,21 +54,21 @@ const podcastStore = usePodcastStore()
     <!-- Divider -->
     <div class="container"><div class="divider"></div></div>
 
-    <!-- Latest Episodes -->
+    <!-- Latest Projects -->
     <section class="section">
       <div class="container">
         <div class="section__header">
           <div>
-            <span class="section__label">最新节目</span>
-            <h2 class="section__title">最近更新</h2>
+            <span class="section__label">项目经历</span>
+            <h2 class="section__title">重点项目</h2>
           </div>
-          <RouterLink to="/episodes" class="section__more">查看全部节目 <span class="section__more-arrow">→</span></RouterLink>
+          <RouterLink to="/projects" class="section__more">查看全部项目 <span class="section__more-arrow">→</span></RouterLink>
         </div>
-        <div class="episodes-grid">
-          <EpisodeCard
-            v-for="episode in podcastStore.latestEpisodes"
-            :key="episode.id"
-            :episode="episode"
+        <div class="projects-grid">
+          <ProjectCard
+            v-for="project in portfolioStore.latestProjects"
+            :key="project.id"
+            :project="project"
           />
         </div>
       </div>
@@ -78,15 +82,15 @@ const podcastStore = usePodcastStore()
       <div class="container">
         <div class="stats">
           <div class="stat">
-            <span class="stat__number">12+</span>
-            <span class="stat__label">个项目</span>
+            <span class="stat__number">15+</span>
+            <span class="stat__label">个核心项目</span>
           </div>
           <div class="stat">
-            <span class="stat__number">3</span>
-            <span class="stat__label">家公司</span>
+            <span class="stat__number">20+</span>
+            <span class="stat__label">大版本交付</span>
           </div>
           <div class="stat">
-            <span class="stat__number">7</span>
+            <span class="stat__number">6</span>
             <span class="stat__label">年经验</span>
           </div>
         </div>
@@ -210,10 +214,29 @@ const podcastStore = usePodcastStore()
 }
 
 .hero__code-icon {
-  width: 140px;
-  height: 140px;
+  width: 170px;
+  height: 130px;
   position: relative;
   z-index: 2;
+}
+
+.hero__signature-line,
+.hero__signature-mark {
+  stroke: var(--color-primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.18));
+}
+
+.hero__signature-mark {
+  stroke: var(--color-primary-light);
+  stroke-width: 3;
+  opacity: 0.65;
+}
+
+.hero__signature-dot {
+  fill: var(--color-primary-light);
 }
 
 .hero__leaf {
@@ -302,8 +325,8 @@ const podcastStore = usePodcastStore()
   transform: translateX(3px);
 }
 
-/* ===== Episodes Grid ===== */
-.episodes-grid {
+/* ===== Projects Grid ===== */
+.projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
@@ -343,7 +366,7 @@ const podcastStore = usePodcastStore()
     height: 260px;
   }
 
-  .episodes-grid {
+  .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -376,7 +399,7 @@ const podcastStore = usePodcastStore()
     height: 220px;
   }
 
-  .episodes-grid {
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 

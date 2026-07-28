@@ -27,9 +27,12 @@ jobs:
       # Gitee Pages 免费版部署该分支根目录
       - name: Push build output to Gitee gh-pages branch
         env:
-          GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "::error::GITEE_TOKEN secret 未配置,请到 GitHub 仓库 Settings -> Secrets and variables -> Actions 添加 GITEE_TOKEN(值为 Gitee 私人令牌)"
+            exit 1
+          fi
           cd dist
           git init
           git config user.name "github-actions[bot]"
@@ -37,4 +40,4 @@ jobs:
           git add -A
           git commit --allow-empty -m "deploy to gitee pages"
           git branch -M main
-          git push --force "https://${GITEE_USERNAME}:${GITEE_TOKEN}@gitee.com/${GITEE_USERNAME}/FreeCast.git" main:gh-pages
+          git push --force "https://dalian712:${GITEE_TOKEN}@gitee.com/dalian712/FreeCast.git" main:gh-pages

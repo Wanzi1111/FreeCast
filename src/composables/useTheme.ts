@@ -10,7 +10,7 @@ function getInitialTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-const theme = ref<Theme>(getInitialTheme())
+export const theme = ref<Theme>(getInitialTheme())
 
 export function useTheme() {
   watchEffect(() => {

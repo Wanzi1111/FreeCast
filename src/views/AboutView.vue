@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL
         <section class="about-section">
           <h2>关于这个站点</h2>
           <p>
-            「前端手记」是我的个人项目展示站，记录从 2019 年入行以来经历过的项目、
+            「前端手记」是我的个人项目展示站，记录从 2020 年入行以来经历过的项目、
             用过的技术栈、以及在每个阶段的成长和思考。
           </p>
           <p>
@@ -43,18 +43,18 @@ const base = import.meta.env.BASE_URL
         <section class="about-section">
           <h2>工作经历</h2>
           <ul class="timeline">
-            <li class="timeline__item timeline__item--current">
-              <span class="timeline__date">2023.09 - 至今</span>
+            <li class="timeline__item">
+              <span class="timeline__date">2023.09 - 2026.07</span>
               <span class="timeline__company">北京尚睿通教育科技股份有限公司 · 教育 G 端业务线</span>
               <span class="timeline__desc">负责教师研修网、京学通、少年宫、十三中、小学综素、学籍、京小壮、班超等 8 条产品线，支撑 20+ 大版本上线，闭环工单和紧急 bug 120+</span>
             </li>
             <li class="timeline__item">
-              <span class="timeline__date">2021.08 - 2023.09</span>
+              <span class="timeline__date">2021.07 - 2023.09</span>
               <span class="timeline__company">美术宝 · 艺术教育</span>
               <span class="timeline__desc">负责投诉中心、音乐宝1v1、ART SHOW小程序等项目开发</span>
             </li>
             <li class="timeline__item">
-              <span class="timeline__date">2019.08 - 2021.07</span>
+              <span class="timeline__date">2020.06 - 2021.07</span>
               <span class="timeline__company">你好现在（北京）科技股份有限公司</span>
               <span class="timeline__desc">负责账户宝、梵星网、缓流科技官网、跨境商户等项目开发</span>
             </li>
@@ -80,7 +80,7 @@ const base = import.meta.env.BASE_URL
               <span class="timeline__desc">在美术宝独立负责投诉中心、音乐宝 1v1、ART SHOW 小程序等模块，接触 React + Umi 并拓展跨框架视野。</span>
             </li>
             <li class="timeline__item">
-              <span class="timeline__date">2019 - 2021</span>
+              <span class="timeline__date">2020 - 2021</span>
               <span class="timeline__company">业务开发基础阶段</span>
               <span class="timeline__desc">从 Vue 后台页面、CRM 系统、官网和跨境商户系统起步，建立组件化、权限管理、数据可视化和项目交付基础。</span>
             </li>

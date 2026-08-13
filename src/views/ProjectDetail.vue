@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/portfolio'
+import { renderMarkdown } from '@/utils/markdown'
 
 const route = useRoute()
 const router = useRouter()
@@ -11,6 +12,38 @@ const project = computed(() => {
   const id = Number(route.params.id)
   return portfolioStore.getProjectById(id)
 })
+
+function renderProjectNotes(
+  text: string,
+  projectUrl?: string,
+  projectLinks?: { label: string; url: string }[],
+): string {
+  let html = renderMarkdown(text)
+
+  const links = projectLinks?.length
+    ? projectLinks
+    : projectUrl
+      ? [{ label: '项目线上地址', url: projectUrl }]
+      : []
+
+  if (links.length) {
+    const linkHtml = `<div class="project-links">${links
+      .map(
+        (link) =>
+          `<a class="project-link" href="${link.url}" target="_blank" rel="noopener noreferrer">🔗 ${link.label}：${link.url}</a>`,
+      )
+      .join('')}</div>`
+    // Insert after the first <h3> section's content (after 项目背景 paragraph)
+    const firstH3End = html.indexOf('<h3>', html.indexOf('<h3>') + 1)
+    if (firstH3End !== -1) {
+      html = html.slice(0, firstH3End) + linkHtml + html.slice(firstH3End)
+    } else {
+      html += linkHtml
+    }
+  }
+
+  return html
+}
 </script>
 
 <template>
@@ -38,7 +71,7 @@ const project = computed(() => {
 
       <div class="show-notes" v-if="project.showNotes">
         <h2 class="show-notes__title">项目记录</h2>
-        <div class="show-notes__content" v-html="renderMarkdown(project.showNotes, project.projectUrl, project.projectLinks)"></div>
+        <div class="show-notes__content" v-html="renderProjectNotes(project.showNotes, project.projectUrl, project.projectLinks)"></div>
       </div>
     </div>
 
@@ -50,46 +83,6 @@ const project = computed(() => {
     </div>
   </div>
 </template>
-
-<script lang="ts">
-function renderMarkdown(
-  text: string,
-  projectUrl?: string,
-  projectLinks?: { label: string; url: string }[],
-): string {
-  let html = text
-    .replace(/^## (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^- \*\*(.+?)\*\*：(.+)$/gm, '<li><strong>$1</strong>：$2</li>')
-    .replace(/^- \*\*(.+?)\*\*(.+)$/gm, '<li><strong>$1</strong>$2</li>')
-    .replace(/^- (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
-    .replace(/\n\n/g, '<br/>')
-
-  const links = projectLinks?.length
-    ? projectLinks
-    : projectUrl
-      ? [{ label: '项目线上地址', url: projectUrl }]
-      : []
-
-  if (links.length) {
-    const linkHtml = `<div class="project-links">${links
-      .map(
-        (link) =>
-          `<a class="project-link" href="${link.url}" target="_blank" rel="noopener noreferrer">🔗 ${link.label}：${link.url}</a>`,
-      )
-      .join('')}</div>`
-    // Insert after the first <h3> section's content (after 项目背景 paragraph)
-    const firstH3End = html.indexOf('<h3>', html.indexOf('<h3>') + 1)
-    if (firstH3End !== -1) {
-      html = html.slice(0, firstH3End) + linkHtml + html.slice(firstH3End)
-    } else {
-      html += linkHtml
-    }
-  }
-
-  return html
-}
-</script>
 
 <style scoped>
 .detail-page {

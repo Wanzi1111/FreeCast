@@ -20,6 +20,16 @@ const router = createRouter({
       component: () => import('../views/ProjectDetail.vue'),
     },
     {
+      path: '/ai-practice',
+      name: 'ai-practice',
+      component: () => import('../views/AiPracticeView.vue'),
+    },
+    {
+      path: '/ai-practice/:id',
+      name: 'ai-practice-detail',
+      component: () => import('../views/AiPracticeDetail.vue'),
+    },
+    {
       path: '/episodes',
       redirect: '/projects',
     },

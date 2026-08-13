@@ -22,6 +22,7 @@ const menuOpen = ref(false)
       <nav class="header__nav" :class="{ open: menuOpen }" @click="menuOpen = false">
         <RouterLink to="/" class="header__link" active-class="active" :exact="true">首页</RouterLink>
         <RouterLink to="/projects" class="header__link" active-class="active">项目</RouterLink>
+        <RouterLink to="/ai-practice" class="header__link" active-class="active">AI 实践</RouterLink>
         <RouterLink to="/about" class="header__link" active-class="active">关于我</RouterLink>
       </nav>
 

@@ -1,18 +1,33 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { usePortfolioStore } from '@/stores/portfolio'
 
-const portfolioStore = usePortfolioStore()
-const input = ref(portfolioStore.searchQuery)
+const props = defineProps<{
+  modelValue: string
+  placeholder?: string
+}>()
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+}>()
+
+const input = ref(props.modelValue)
 
 let timer: ReturnType<typeof setTimeout>
 
 watch(input, (val) => {
   clearTimeout(timer)
   timer = setTimeout(() => {
-    portfolioStore.setSearch(val)
+    emit('update:modelValue', val)
   }, 300)
 })
+
+// 父组件外部重置时同步输入框
+watch(
+  () => props.modelValue,
+  (val) => {
+    if (val !== input.value) input.value = val
+  },
+)
 </script>
 
 <template>
@@ -22,7 +37,7 @@ watch(input, (val) => {
       v-model="input"
       class="search-bar__input"
       type="text"
-      placeholder="搜索项目、技术或关键词..."
+      :placeholder="placeholder ?? '搜索关键词...'"
     />
     <button v-if="input" class="search-bar__clear" @click="input = ''">✕</button>
   </div>

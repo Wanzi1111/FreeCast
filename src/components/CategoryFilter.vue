@@ -1,18 +1,22 @@
-<script setup lang="ts">
-import { usePortfolioStore } from '@/stores/portfolio'
-import { CATEGORIES } from '@/types'
+<script setup lang="ts" generic="T extends string">
+defineProps<{
+  categories: T[]
+  modelValue: T
+}>()
 
-const portfolioStore = usePortfolioStore()
+const emit = defineEmits<{
+  'update:modelValue': [value: T]
+}>()
 </script>
 
 <template>
   <div class="category-filter">
     <button
-      v-for="cat in CATEGORIES"
+      v-for="cat in categories"
       :key="cat"
       class="category-filter__btn"
-      :class="{ active: portfolioStore.selectedCategory === cat }"
-      @click="portfolioStore.setCategory(cat)"
+      :class="{ active: modelValue === cat }"
+      @click="emit('update:modelValue', cat)"
     >
       {{ cat }}
     </button>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { usePortfolioStore } from '@/stores/portfolio'
+import { CATEGORIES } from '@/types'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import CategoryFilter from '@/components/CategoryFilter.vue'
@@ -16,8 +17,16 @@ const portfolioStore = usePortfolioStore()
       </header>
 
       <div class="filters">
-        <SearchBar />
-        <CategoryFilter />
+        <SearchBar
+          :model-value="portfolioStore.searchQuery"
+          placeholder="搜索项目、技术或关键词..."
+          @update:model-value="portfolioStore.setSearch"
+        />
+        <CategoryFilter
+          :categories="CATEGORIES"
+          :model-value="portfolioStore.selectedCategory"
+          @update:model-value="portfolioStore.setCategory"
+        />
       </div>
 
       <div v-if="portfolioStore.filteredProjects.length" class="projects-grid">

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { usePortfolioStore } from '@/stores/portfolio'
+import { useAiPracticeStore } from '@/stores/aiPractice'
 import ProjectCard from '@/components/ProjectCard.vue'
+import AiPracticeCard from '@/components/AiPracticeCard.vue'
 
 const portfolioStore = usePortfolioStore()
+const aiPracticeStore = useAiPracticeStore()
 </script>
 
 <template>
@@ -77,6 +80,29 @@ const portfolioStore = usePortfolioStore()
     <!-- Divider -->
     <div class="container"><div class="divider"></div></div>
 
+    <!-- AI Practice -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <span class="section__label">AI 实践</span>
+            <h2 class="section__title">AI 编码实践精选</h2>
+          </div>
+          <RouterLink to="/ai-practice" class="section__more">查看全部 AI 实践 <span class="section__more-arrow">-></span></RouterLink>
+        </div>
+        <div class="projects-grid">
+          <AiPracticeCard
+            v-for="practice in aiPracticeStore.featuredAiPractices"
+            :key="practice.id"
+            :practice="practice"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="container"><div class="divider"></div></div>
+
     <!-- Stats -->
     <section class="section stats-section">
       <div class="container">
@@ -92,6 +118,10 @@ const portfolioStore = usePortfolioStore()
           <div class="stat">
             <span class="stat__number">6</span>
             <span class="stat__label">年经验</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">5+</span>
+            <span class="stat__label">AI 实践</span>
           </div>
         </div>
       </div>

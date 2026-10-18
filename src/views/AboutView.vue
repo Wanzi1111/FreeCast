@@ -6,14 +6,14 @@ const base = import.meta.env.BASE_URL
   <div class="about-page">
     <div class="container">
       <header class="page-header">
-        <h1 class="page-header__title">关于前端手记</h1>
+        <h1 class="page-header__title">关于本站</h1>
       </header>
 
       <div class="about-content">
         <section class="about-section">
           <h2>关于这个站点</h2>
           <p>
-            「前端手记」是我的个人项目展示站，记录从 2020 年入行以来经历过的项目、
+            本站是我的个人项目展示站，记录从 2020 年入行以来经历过的项目、
             用过的技术栈、以及在每个阶段的成长和思考。
           </p>
           <p>
@@ -111,8 +111,26 @@ const base = import.meta.env.BASE_URL
             <span class="skill-tag">Git</span>
             <span class="skill-tag">CI/CD</span>
             <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express/Koa</span>
+            <span class="skill-tag">RESTful API</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Redis</span>
+            <span class="skill-tag">JWT/OAuth2</span>
+            <span class="skill-tag">Nginx</span>
+            <span class="skill-tag">PM2</span>
+            <span class="skill-tag">Linux部署</span>
+            <span class="skill-tag">Docker</span>
             <span class="skill-tag">AI Coding</span>
           </div>
+        </section>
+
+        <section class="about-section">
+          <h2>服务端实践</h2>
+          <ul class="achievement-list">
+            <li>独立交付本站内容 API：Express + SQLite 数据建模、RESTful 接口设计、统一错误处理与接口自动化测试（详见「Node 实战」项目条目）。</li>
+            <li>CA-OAuth2 统一认证：用 Redis 缓存权限树与登录态，设计 token 刷新策略，保障 Web/H5/小程序/App 多端登录链路稳定。</li>
+            <li>参与 Nginx/PM2 部署与 CI/CD 自动化建设，具备「前端 + 接口 + 鉴权 + 部署」业务链路的独立交付能力。</li>
+          </ul>
         </section>
 
         <section class="about-section">

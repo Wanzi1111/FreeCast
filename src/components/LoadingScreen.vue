@@ -389,7 +389,7 @@ onBeforeUnmount(() => {
     <canvas ref="canvasRef" class="loading-screen__canvas"></canvas>
 
     <div class="loading-screen__top">
-      <div class="loading-screen__brand">前端手记</div>
+      <div class="loading-screen__brand"></div>
       <div class="loading-screen__subtitle">FRONTEND · NOTES</div>
     </div>
 

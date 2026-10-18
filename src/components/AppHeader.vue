@@ -9,9 +9,7 @@ const menuOpen = ref(false)
 <template>
   <header class="header">
     <div class="container header__inner">
-      <RouterLink to="/" class="header__logo">
-        <span class="header__logo-text">前端手记</span>
-      </RouterLink>
+      <RouterLink to="/" class="header__logo"> </RouterLink>
 
       <button class="header__menu-btn" @click="menuOpen = !menuOpen" :class="{ open: menuOpen }">
         <span></span>

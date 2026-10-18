@@ -14,8 +14,7 @@ const aiPracticeStore = useAiPracticeStore()
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__content">
-          <span class="hero__badge">前端项目手记</span>
-          <h1 class="hero__title">前端手记</h1>
+          <h1 class="hero__title"></h1>
           <p class="hero__subtitle">
             嗨，我是 Free，6年经验前端开发工程师。<br />
             这里记录我在教育 G 端、SaaS 后台、金融 CRM、小程序等项目中的架构搭建、

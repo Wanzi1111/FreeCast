@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 import { useTheme } from './composables/useTheme'
+import { usePortfolioStore } from './stores/portfolio'
+import { useAiPracticeStore } from './stores/aiPractice'
 
 useTheme()
+
+// 启动时从服务端 API 拉取内容数据（失败自动回退本地数据）
+onMounted(() => {
+  usePortfolioStore().init()
+  useAiPracticeStore().init()
+})
 
 // 首屏加载：每个浏览器会话只展示一次，点击后进入站点
 const SESSION_KEY = 'loading-entered'

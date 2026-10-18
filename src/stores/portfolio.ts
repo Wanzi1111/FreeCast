@@ -1,21 +1,35 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { projects as allProjects } from '@/data/projects'
-import type { Category } from '@/types'
+import { projects as localProjects } from '@/data/projects'
+import { request } from '@/api/client'
+import type { Category, Project } from '@/types'
 
 const projectOrderByWorkExperience = [
-  11, 15, 19, 12, 13, 14, 16, 17, 18,
+  11, 15, 19, 20, 12, 13, 14, 16, 17, 18,
   1, 2, 3, 4,
   5, 6, 7, 8,
   9,
 ]
 
 export const usePortfolioStore = defineStore('portfolio', () => {
+  // 默认用本地数据渲染，API 返回后替换；请求失败时站点仍可正常浏览
+  const projects = ref<Project[]>(localProjects)
+  const loaded = ref(false)
   const searchQuery = ref('')
   const selectedCategory = ref<Category>('全部')
 
+  async function init() {
+    if (loaded.value) return
+    loaded.value = true
+    try {
+      projects.value = await request<Project[]>('/projects')
+    } catch (err) {
+      console.warn('[portfolio] API 不可用，回退到本地数据：', err)
+    }
+  }
+
   const filteredProjects = computed(() => {
-    let result = allProjects
+    let result = projects.value
 
     if (selectedCategory.value !== '全部') {
       result = result.filter((ep) => ep.category === selectedCategory.value)
@@ -39,12 +53,12 @@ export const usePortfolioStore = defineStore('portfolio', () => {
 
   const latestProjects = computed(() =>
     featuredProjectIds
-      .map((id) => allProjects.find((project) => project.id === id))
-      .filter((project): project is (typeof allProjects)[number] => Boolean(project)),
+      .map((id) => projects.value.find((project) => project.id === id))
+      .filter((project): project is Project => Boolean(project)),
   )
 
   function getProjectById(id: number) {
-    return allProjects.find((ep) => ep.id === id)
+    return projects.value.find((ep) => ep.id === id)
   }
 
   function setSearch(query: string) {
@@ -63,5 +77,6 @@ export const usePortfolioStore = defineStore('portfolio', () => {
     getProjectById,
     setSearch,
     setCategory,
+    init,
   }
 })

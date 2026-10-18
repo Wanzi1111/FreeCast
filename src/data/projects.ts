@@ -267,6 +267,39 @@ CRM 管理系统，为商户提供功能操作、余额查询、近期收益、�
   },
   // ========== 教师研修网（2023.09 - 2026.07） ==========
   {
+    id: 20,
+    title: 'Node 实战：用 Express + SQLite 为作品集打造内容 API',
+    description:
+      '从 0 到 1 设计并实现本站的内容数据服务端：RESTful API 设计、SQLite 数据建模、统一错误处理、种子迁移脚本与接口自动化测试，完整走通服务端开发最小闭环。',
+    date: '2026-10-18',
+    meta: 'Node 后端',
+    category: '技术',
+    coverColor: '#65a30d',
+    coverLabel: 'Node API',
+    showNotes: `## 项目背景
+
+本站原是纯静态站点（Vue3 + Vite，GitHub Pages），内容数据写死在 src/data/*.ts。为了补齐服务端工程能力，我独立设计并实现了一个 Node.js 后端，把全部内容数据接口化——从数据建模到接口测试，完整走了一遍服务端开发流程。
+
+## 技术亮点
+
+- **RESTful API 设计**：资源导向的路由划分（GET /api/projects、/api/projects/:id、/api/ai-practices、/api/ai-practices/:id、/api/health），支持 category 查询参数筛选
+- **SQLite 数据建模**：better-sqlite3 零配置单文件数据库，同步 API 简单可靠，WAL 模式兼顾读写性能，契合个人项目体量
+- **统一错误处理**：错误中间件收敛异常，返回 { code, message } 标准格式；未知资源返回 404 NOT_FOUND，错误契约清晰
+- **种子迁移脚本**：seed 脚本直接复用前端 TS 数据源灌入 SQLite（INSERT OR REPLACE 幂等可重复执行），前后端单一数据源，杜绝数据两份维护
+- **接口自动化测试**：vitest + supertest 覆盖全部端点的正常响应、参数筛选与 404 分支，不依赖手工验证
+- **前后端联调工程化**：Vite proxy 将 /api 转发到本地服务端，前端零改动切换；npm --prefix + run-p 一条命令并行起前后端
+
+## 架构设计：优雅降级
+
+前端 store 默认用本地静态数据渲染，API 返回后无缝替换；API 不可用时站点照常可浏览。这让纯静态部署（GitHub Pages）与 API 部署两种形态共存，服务端是增强而非依赖。
+
+## 我的收获
+
+- 独立完成「建表 → seed → 接口 → 错误处理 → 测试 → 前端接入」的服务端全流程
+- 前后端数据契约设计：接口形状直接对齐前端 TypeScript 类型
+- monorepo 下前后端联调的工程化配置经验`,
+  },
+  {
     id: 19,
     title: 'CA 认证登录：统一身份接入与登录态兼容',
     description:

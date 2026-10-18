@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npm --prefix server run dev",
+    "dev:all": "run-p dev dev:api",
+    "seed": "npm --prefix server run seed",
+    "test:api": "npm --prefix server test",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build && cp dist/index.html dist/404.html",
